@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toko Keripik Ubi Risma</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{background:linear-gradient(135deg,#fff7ed,#fef3c7);color:#333;overflow-x:hidden;}
+    header{background:linear-gradient(90deg,#f97316,#f59e0b);color:white;padding:1rem 2rem;
+      display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+    header h1{font-size:1.6rem;font-weight:bold;}
+    nav a{margin-left:1rem;color:white;text-decoration:none;font-weight:500;transition:0.3s;}
+    nav a:hover{color:#fef08a;}
+
+    /* Hero */
+    .hero{position:relative;width:100%;height:60vh;display:flex;align-items:center;justify-content:center;
+      flex-direction:column;text-align:center;color:white;
+      background:url('https://via.placeholder.com/1200x600/f97316/fff?text=Keripik+Ubi+Risma') center/cover no-repeat;}
+    .hero h2{font-size:2.4rem;text-shadow:0 2px 8px rgba(0,0,0,0.7);}
+    .hero button{margin-top:1rem;padding:0.7rem 1.4rem;border:none;border-radius:10px;background:#f97316;
+      color:white;cursor:pointer;font-weight:bold;transition:0.3s;}
+    .hero button:hover{transform:scale(1.05);background:#ea580c;}
+
+    /* Deskripsi */
+    .desc{padding:3rem 2rem;text-align:center;background:white;}
+    .desc h2{font-size:2rem;color:#f97316;margin-bottom:1rem;}
+    .desc ul{list-style:none;margin-top:1.5rem;}
+    .desc ul li{margin:0.5rem 0;padding:0.6rem 1rem;background:#fef9c3;border-radius:10px;}
+
+    /* Gallery */
+    .gallery{padding:2rem;background:#fffaf0;}
+    .gallery h2{text-align:center;color:#f97316;margin-bottom:1rem;}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+    .gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:12px;cursor:pointer;transition:.3s;}
+    .gallery-grid img:hover{transform:scale(1.05);}
+    /* Lightbox */
+    #lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.85);justify-content:center;align-items:center;z-index:4000;}
+    #lightbox img{max-width:80%;max-height:80%;border-radius:14px;animation:zoomIn 0.5s;}
+    #lightbox .close{position:absolute;top:20px;right:40px;font-size:2rem;color:white;cursor:pointer;}
+    .nav-btn{position:absolute;top:50%;transform:translateY(-50%);
+      font-size:2.5rem;color:white;cursor:pointer;padding:10px;}
+    .prev{left:30px;} .next{right:30px;}
+    @keyframes zoomIn{from{transform:scale(0.7);}to{transform:scale(1);}}
+
+    /* Catalog */
+    .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:2rem;padding:3rem;}
+    .card{background:white;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.15);overflow:hidden;transition:.3s;}
+    .card img{width:100%;height:180px;object-fit:cover;}
+    .card-body{padding:1rem;}
+    .price{font-weight:bold;color:#f97316;}
+    .btn{margin-top:0.5rem;background:#f59e0b;color:white;border:none;padding:0.6rem 1rem;border-radius:8px;cursor:pointer;}
+    .btn:hover{background:#d97706;}
+
+    /* Cart */
+    #cartDrawer{position:fixed;top:0;right:-100%;width:340px;height:100%;background:white;box-shadow:-4px 0 15px rgba(0,0,0,0.2);
+      transition:right .4s;z-index:2000;padding:1.2rem;overflow-y:auto;}
+    #cartDrawer.open{right:0;}
+
+    /* Checkout */
+    #checkoutModal{position:fixed;top:0;left:0;width:100%;height:100%;display:none;
+      justify-content:center;align-items:center;background:rgba(0,0,0,0.5);z-index:3000;}
+    .modal-content{background:white;padding:2rem;border-radius:14px;width:90%;max-width:400px;}
+
+    /* Comments */
+    .comments{padding:2rem;background:#fff;}
+    .comments h2{text-align:center;color:#f97316;margin-bottom:1rem;}
+    .comment-form{max-width:500px;margin:0 auto;text-align:left;}
+    .comment-form input,.comment-form textarea{width:100%;padding:0.5rem;margin:0.4rem 0;border:1px solid #ddd;border-radius:6px;}
+    .stars{display:flex;gap:5px;margin:0.5rem 0;cursor:pointer;font-size:1.5rem;color:#d1d5db;}
+    .stars span.active{color:#facc15;}
+    .comment-list{max-width:600px;margin:1.5rem auto 0;}
+    .comment{background:#fef9c3;padding:0.8rem 1rem;margin-bottom:0.6rem;border-radius:8px;}
+    .comment .stars{font-size:1.2rem;cursor:default;}
+
+    /* Floating Social + Marketplace (SVG buttons) */
+    .social{position:fixed;bottom:1.5rem;right:1.5rem;display:flex;flex-direction:column;gap:0.6rem;z-index:999;}
+    .social a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      background:white;box-shadow:0 6px 14px rgba(0,0,0,0.12);text-decoration:none;}
+    .social svg{width:22px;height:22px;display:block;}
+    .social .market{background:linear-gradient(180deg,#fff,#fff);}
+
+    /* nicer hover */
+    .social a:hover{transform:translateY(-4px);transition:transform .18s;}
+    /* color circles as backdrop for contrast */
+    .c-shopee{background:#ff5722;color:white;}
+    .c-tokopedia{background:#1abc9c;color:white;}
+    .c-bukalapak{background:#c2185b;color:white;}
+    .c-wa{background:#25d366;color:white;}
+    .c-ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:white;}
+    .c-fb{background:#1877f2;color:white;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Keripik Ubi Risma</h1>
+  <nav>
+    <a href="#desc">Tentang</a>
+    <a href="#gallery">Galeri</a>
+    <a href="#catalog">Produk</a>
+    <a href="#comments">Komentar</a>
+    <a href="javascript:void(0)" onclick="toggleCart()">Keranjang (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Cemilan Ubi Renyah & Lezat</h2>
+  <button onclick="scrollToCatalog()">Belanja Sekarang</button>
+</section>
+
+<section id="desc" class="desc">
+  <h2>Manfaat Ubi 🍠</h2>
+  <ul>
+    <li>💪 Kaya serat, baik untuk pencernaan</li>
+    <li>❤️ Mengandung antioksidan, menjaga kesehatan jantung</li>
+    <li>👀 Kaya vitamin A, bagus untuk kesehatan mata</li>
+    <li>⚡ Sumber energi alami yang menyehatkan</li>
+    <li>🛡️ Meningkatkan daya tahan tubuh</li>
+  </ul>
+</section>
+
+<section id="gallery" class="gallery">
+  <h2>Galeri Keripik 📸</h2>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<div id="lightbox" role="dialog" aria-hidden="true">
+  <div class="close" onclick="closeLightbox()" title="Tutup">&times;</div>
+  <div class="nav-btn prev" onclick="changeImg(-1)" title="Sebelumnya">&#10094;</div>
+  <img id="lightboxImg" src="" alt="Keripik Ubi">
+  <div class="nav-btn next" onclick="changeImg(1)" title="Selanjutnya">&#10095;</div>
+</div>
+
+<section id="catalog" class="catalog"></section>
+
+<div id="cartDrawer">
+  <h2>Keranjang</h2>
+  <div id="cartItems"></div>
+  <p>Total: <span id="cartTotal">Rp0</span></p>
+  <button class="btn" onclick="openCheckout()">Checkout</button>
+</div>
+
+<div id="checkoutModal">
+  <div class="modal-content">
+    <h3>Isi Data Pemesan</h3>
+    <input type="text" id="custName" placeholder="Nama">
+    <input type="text" id="custAddr" placeholder="Alamat">
+    <div style="margin-top:1rem;display:flex;gap:.5rem;">
+      <button class="btn" onclick="sendOrder()">Pesan via WhatsApp</button>
+      <button class="btn" style="background:#ccc;color:#333;" onclick="closeCheckout()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<section id="comments" class="comments">
+  <h2>Komentar Pengunjung 💬</h2>
+  <div class="comment-form">
+    <input type="text" id="commentName" placeholder="Nama">
+    <textarea id="commentText" rows="3" placeholder="Tulis komentar..."></textarea>
+    <div class="stars" id="ratingStars">
+      <span data-val="1">★</span>
+      <span data-val="2">★</span>
+      <span data-val="3">★</span>
+      <span data-val="4">★</span>
+      <span data-val="5">★</span>
+    </div>
+    <button class="btn" onclick="addComment()">Kirim</button>
+  </div>
+  <div class="comment-list" id="commentList"></div>
+</section>
+
+<!-- Floating: SVG icons (Shopee, Tokopedia, Bukalapak, WA, Instagram, Facebook) -->
+<div class="social" aria-hidden="false">
+  <!-- Shopee -->
+  <a class="c-shopee" href="https://shopee.co.id/" target="_blank" rel="noopener" title="Shopee" aria-label="Shopee">
+    <!-- simple Shopee bag SVG -->
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17 6a1 1 0 0 0-1-1h-1V4a3 3 0 0 0-6 0v1H8a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6zM10 4a1 1 0 1 1 2 0v1h-2V4zM9 9h6v2H9V9z"/>
+    </svg>
+  </a>
+
+  <!-- Tokopedia -->
+  <a class="c-tokopedia" href="https://tokopedia.com/" target="_blank" rel="noopener" title="Tokopedia" aria-label="Tokopedia">
+    <!-- simple Tokopedia owl head SVG -->
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2c-1.3 0-2.4.8-2.8 2H7.5C6 4 4 6 4 9v6c0 3 2.5 5 5 5h6c2.5 0 5-2 5-5V9c0-3-2-5-3.5-5h-1.7C14.4 2.8 13.3 2 12 2zm-1 7c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm4 0c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z"/>
+    </svg>
+  </a>
+
+  <!-- Bukalapak -->
+  <a class="c-bukalapak" href="https://bukalapak.com/" target="_blank" rel="noopener" title="Bukalapak" aria-label="Bukalapak">
+    <!-- simple B/heart mark SVG -->
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21s-7-4.4-9-7.2C1.2 11 3 8 6 7c2.7-1 4 1.2 6 3 2-1.8 3.2-4 6-3 3 1 4.8 4 3 6.8-2 2.8-9 7.2-9 7.2z"/>
+    </svg>
+  </a>
+
+  <!-- WhatsApp -->
+  <a class="c-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.5 3.5A10 10 0 0 0 3.5 20.5L2 22l1.6-4.7A10 10 0 1 0 20.5 3.5zM12 19a7 7 0 0 1-3.8-1.1l-.3-.2-2.3.6.6-2.2-.2-.3A7 7 0 1 1 12 19zM17.3 14.3c-.3-.1-1.8-.9-2-.9s-.4 0-.6.1c-.1.1-.5.1-.9.1-.4 0-.8 0-1.2-.4s-1-1.1-1-1.6c0-.5.2-.5.5-.8.3-.3.5-.7.6-1 .1-.3 0-.6-.1-.7-.1-.1-.6-1.4-.9-1.9-.3-.5-.6-.5-.9-.5s-.6 0-.9 0c-.3 0-.7.1-1 .5-.4.4-1.4 1.4-1.4 3.5s1.4 4 1.6 4.2c.2.1 2.7 4.3 6.6 5.9 3 .9 3.1-1.9 3.1-2.2 0-.2-.1-.4-.2-.5-.1-.1-.4-.3-.7-.5z"/>
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a class="c-ig" href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/>
+      <circle cx="12" cy="12" r="3.2" fill="white"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="white"/>
+    </svg>
+  </a>
+
+  <!-- Facebook -->
+  <a class="c-fb" href="https://facebook.com" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22 12.1C22 6.6 17.5 2 12 2S2 6.6 2 12.1C2 17 5.7 21.2 10.4 22v-7.1H8.1V12h2.2V9.6c0-2.2 1.3-3.4 3.2-3.4.9 0 1.9.1 1.9.1v2.1h-1.1c-1.1 0-1.4.7-1.4 1.4V12h2.4l-.4 2.9h-2v7.1C18.3 21.2 22 17 22 12.1z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  /* --------- data & UI wiring (same behavior as sebelumnya) ---------- */
+  const products=[
+    {id:1,name:"Keripik Ubi Original",price:15000,img:"https://via.placeholder.com/600x400/facc15/fff?text=Original"},
+    {id:2,name:"Keripik Ubi Pedas",price:17000,img:"https://via.placeholder.com/600x400/ef4444/fff?text=Pedas"},
+    {id:3,name:"Keripik Ubi Manis",price:16000,img:"https://via.placeholder.com/600x400/f59e0b/fff?text=Manis"},
+    {id:4,name:"Keripik Ubi Balado",price:18000,img:"https://via.placeholder.com/600x400/a855f7/fff?text=Balado"},
+    {id:5,name:"Keripik Ubi Keju",price:20000,img:"https://via.placeholder.com/600x400/14b8a6/fff?text=Keju"},
+    {id:6,name:"Keripik Ubi BBQ",price:19000,img:"https://via.placeholder.com/600x400/f43f5e/fff?text=BBQ"}
+  ];
+  const catalogEl=document.getElementById("catalog");
+  const galleryGrid=document.getElementById("galleryGrid");
+  const cartDrawer=document.getElementById("cartDrawer");
+  const cartItemsEl=document.getElementById("cartItems");
+  const cartTotalEl=document.getElementById("cartTotal");
+  const cartCountEl=document.getElementById("cartCount");
+  const checkoutModal=document.getElementById("checkoutModal");
+  const commentList=document.getElementById("commentList");
+  let cart=[],currentImg=0,currentRating=0;
+
+  function renderCatalog(){
+    catalogEl.innerHTML="";galleryGrid.innerHTML="";
+    products.forEach((p,i)=>{
+      // katalog
+      const card=document.createElement("div");
+      card.className="card";
+      card.innerHTML=`
+        <img src="${p.img}" alt="${p.name}">
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <p class="price">Rp${p.price.toLocaleString()}</p>
+          <button class="btn" onclick="addToCart(${p.id})">Tambah</button>
+        </div>
+      `;
+      catalogEl.appendChild(card);
+      // galeri
+      const img=document.createElement("img");img.src=p.img;img.alt=p.name;img.onclick=()=>openLightbox(i);
+      galleryGrid.appendChild(img);
+    });
+  }
+  function addToCart(id){
+    const item=products.find(p=>p.id===id);
+    const exist=cart.find(c=>c.id===id);
+    if(exist){exist.qty++;}else{cart.push({...item,qty:1});}
+    updateCart();
+  }
+  function updateCart(){
+    cartItemsEl.innerHTML="";let total=0,count=0;
+    cart.forEach(c=>{total+=c.price*c.qty;count+=c.qty;
+      cartItemsEl.innerHTML+=`<div>${c.name} x${c.qty} - Rp${(c.price*c.qty).toLocaleString()}</div>`;
+    });
+    cartTotalEl.textContent="Rp"+total.toLocaleString();cartCountEl.textContent=count;
+  }
+  function toggleCart(){cartDrawer.classList.toggle("open");}
+  function openCheckout(){if(cart.length===0){alert("Keranjang kosong!");return;}checkoutModal.style.display="flex";}
+  function closeCheckout(){checkoutModal.style.display="none";}
+  function sendOrder(){
+    const name=document.getElementById('custName').value;
+    const addr=document.getElementById('custAddr').value;
+    if(!name||!addr){alert("Isi nama dan alamat!");return;}
+    let msg=`Halo, saya ${name} ingin pesan:%0A`;cart.forEach(c=>{msg+=`- ${c.name} x${c.qty} (Rp${(c.price*c.qty).toLocaleString()})%0A`;});
+    msg+=`Alamat: ${addr}`;
+    window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`,'_blank');
+    closeCheckout();
+  }
+
+  // Lightbox
+  const lightbox=document.getElementById("lightbox");
+  const lightboxImg=document.getElementById("lightboxImg");
+  function openLightbox(i){currentImg=i;lightbox.style.display="flex";lightbox.setAttribute('aria-hidden','false');lightboxImg.src=products[i].img;}
+  function closeLightbox(){lightbox.style.display="none";lightbox.setAttribute('aria-hidden','true');}
+  function changeImg(step){currentImg=(currentImg+step+products.length)%products.length;lightboxImg.src=products[currentImg].img;}
+
+  // Comments & rating
+  const stars=document.querySelectorAll("#ratingStars span");
+  stars.forEach(star=>{
+    star.addEventListener("mouseover",()=>highlightStars(star.dataset.val));
+    star.addEventListener("mouseout",()=>highlightStars(currentRating));
+    star.addEventListener("click",()=>{currentRating=star.dataset.val;highlightStars(currentRating);});
+  });
+  function highlightStars(rating){
+    stars.forEach(s=>{if(s.dataset.val<=rating){s.classList.add("active");}else{s.classList.remove("active");}});
+  }
+  function addComment(){
+    const name=document.getElementById("commentName").value.trim();
+    const text=document.getElementById("commentText").value.trim();
+    if(!name||!text||currentRating==0){alert("Isi nama, komentar, dan pilih rating!");return;}
+    const div=document.createElement("div");div.className="comment";
+    let starHTML="";for(let i=1;i<=5;i++){starHTML+=`<span class="${i<=currentRating?'active':''}">★</span>`;}
+    div.innerHTML=`<b>${name}</b><div class="stars">${starHTML}</div><p>${text}</p>`;
+    commentList.prepend(div);
+    document.getElementById("commentName").value="";document.getElementById("commentText").value="";currentRating=0;highlightStars(0);
+  }
+
+  function scrollToCatalog(){document.getElementById("catalog").scrollIntoView({behavior:"smooth"});}
+  renderCatalog();
+</script>
+
+</body>
+</html>
